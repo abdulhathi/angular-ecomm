@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { ProductsList } from './pages/products-list/products-list';
-import { Cart } from './pages/cart/cart';
+import { CartItems } from './pages/cart-items/cart-items';
 
 export const routes: Routes = [
   {
@@ -10,6 +10,6 @@ export const routes: Routes = [
   },
   {
     path: 'cart',
-    component: Cart,
+    component: CartItems,
   },
 ];

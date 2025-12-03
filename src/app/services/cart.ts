@@ -11,4 +11,7 @@ export class Cart {
     this.cart.set([...this.cart(), product]);
     console.log(this.cart());
   }
+  removeFromCart(product: Product) {
+    this.cart.set(this.cart().filter((item) => item.id !== product.id));
+  }
 }
