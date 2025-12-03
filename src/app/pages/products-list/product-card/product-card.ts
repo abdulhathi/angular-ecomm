@@ -6,7 +6,11 @@ import { PrimaryButton } from '../../../components/primary-button/primary-button
   selector: 'app-product-card',
   imports: [PrimaryButton],
   template: `
-    <div class="shadow-md rounded bg-white p-5 flex flex-col gap-4 relative">
+    <div class="shadow-md rounded bg-white p-5 flex flex-col h-full justify-between gap-2">
+      <span class="text-sm self-end" [class]="product().stock ? 'text-green-600' : 'text-red-500'">
+        @if (product().stock) {
+        {{ product().stock }} left } @else { out of stock }
+      </span>
       <img
         class="w-[200px] h-[100px] object-contain"
         [src]="product().image"
@@ -17,13 +21,6 @@ import { PrimaryButton } from '../../../components/primary-button/primary-button
         <span>{{ '$' + product().price }}</span>
       </div>
       <app-primary-button label="Add to Cart" />
-      <span
-        class="absolute top-2 right-2 text-sm"
-        [class]="product().stock ? 'text-green-600' : 'text-red-500'"
-      >
-        @if (product().stock) {
-        {{ product().stock }} left } @else { out of stock }
-      </span>
     </div>
   `,
   styles: ``,
