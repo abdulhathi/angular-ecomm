@@ -1,6 +1,7 @@
-import { Component, input } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { Product } from '../../../models/product.model';
 import { PrimaryButton } from '../../../components/primary-button/primary-button';
+import { Cart } from '../../../services/cart';
 
 @Component({
   selector: 'app-product-card',
@@ -20,11 +21,15 @@ import { PrimaryButton } from '../../../components/primary-button/primary-button
         <span class="font-bold">{{ product().title }}</span>
         <span>{{ '$' + product().price }}</span>
       </div>
-      <app-primary-button label="Add to Cart" />
+      <app-primary-button label="Add to Cart" (btnClicked)="handleAddToCart()" />
     </div>
   `,
   styles: ``,
 })
 export class ProductCard {
+  cart = inject(Cart);
+  handleAddToCart() {
+    this.cart.addToCart(this.product());
+  }
   product = input.required<Product>();
 }
